@@ -1,0 +1,3 @@
+=== MLFLOW TOY RUNS (sqlite:///mlflow_toy.db) ===
+Run ID: 3bcb5a8617e34e3a836d936a732a3c38 | Name: toy-baseline-lr1e3 | Params: lr=0.001, dropout=0.3 | Metrics: val_acc=0.72, val_f05=0.7
+Run ID: cb3f4d4e836c4326888d854a98824e62 | Name: toy-tuned-lr3e4 | Params: lr=0.0003, dropout=0.4 | Metrics: val_acc=0.79, val_f05=0.78

@@ -1,0 +1,16 @@
+﻿=== DVC TOY LOG ===
+v1.0 content after dvc checkout:
+id,label
+1,happy
+2,sad
+
+v2.0 content on main:
+id,label
+1,happy
+2,sad
+3,angry
+4,neutral
+
+=== GIT LOG ===
+e4daa05 (HEAD -> main, tag: v2.0) chore: update toy dataset to v2.0
+e88dc1b (tag: v1.0) chore: track toy dataset v1.0
