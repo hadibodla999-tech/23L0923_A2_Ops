@@ -1,0 +1,2 @@
+visionguard-23l0923:baseline    dfbca7201c5d       2.17GB          639MB        
+visionguard-23l0923:optimized   c0dd08af873c        367MB         87.9MB        

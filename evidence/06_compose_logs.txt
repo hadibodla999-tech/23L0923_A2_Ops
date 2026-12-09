@@ -1,0 +1,30 @@
+web-1  |   File "/usr/local/lib/python3.12/site-packages/gunicorn/util.py", line 423, in import_app
+web-1  |     app = app(*args, **kwargs)
+web-1  |           ^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/app/app/__init__.py", line 23, in create_app
+web-1  |     db.init_app(app)
+web-1  |   File "/usr/local/lib/python3.12/site-packages/flask_sqlalchemy/extension.py", line 374, in init_app
+web-1  |     engines[key] = self._make_engine(key, options, app)
+web-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/usr/local/lib/python3.12/site-packages/flask_sqlalchemy/extension.py", line 665, in _make_engine
+web-1  |     return sa.engine_from_config(options, prefix="")
+web-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 832, in engine_from_config
+web-1  |     return create_engine(url, **options)
+web-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+web-1  |     return target(fn, url, **kwargs)
+web-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+web-1  |     return fn(*args, **kwargs)  # type: ignore[no-any-return]
+web-1  |            ^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 602, in create_engine
+web-1  |     dbapi = dbapi_meth(**dbapi_args)
+web-1  |             ^^^^^^^^^^^^^^^^^^^^^^^^
+web-1  |   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/dialects/postgresql/psycopg.py", line 498, in import_dbapi
+web-1  |     import psycopg
+web-1  | ModuleNotFoundError: No module named 'psycopg'
+web-1  | [2026-12-09 19:28:11 +0000] [7] [INFO] Worker exiting (pid: 7)
+web-1  | [2026-12-09 19:28:11 +0000] [1] [ERROR] Worker (pid:7) exited with code 3
+web-1  | [2026-12-09 19:28:11 +0000] [1] [ERROR] Shutting down: Master
+web-1  | [2026-12-09 19:28:11 +0000] [1] [ERROR] Reason: Worker failed to boot.
