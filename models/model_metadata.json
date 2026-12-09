@@ -1,0 +1,16 @@
+{
+  "student": "Abdul Hadi",
+  "roll_number": "23L0923",
+  "backbone": "EfficientNetB0",
+  "image_size": 224,
+  "optimal_threshold": 0.7200000000000002,
+  "champion_run_name": "abl-4-adamw-ls005-unfreeze30",
+  "champion_run_id": "36c72b2a3a7842a3b4880b1ae1f43272",
+  "best_val_f05": 0.837378640776699,
+  "best_val_auc": 0.8343397745571659,
+  "best_hyperparameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.4,
+    "dense_units": 192
+  }
+}

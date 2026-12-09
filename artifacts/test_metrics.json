@@ -1,0 +1,8 @@
+{
+  "test_accuracy": 0.726027397260274,
+  "test_auc": 0.8413471292351391,
+  "test_f05": 0.8068459657701712,
+  "baseline_acc": 0.636986301369863,
+  "baseline_auc": 0.7384865084195575,
+  "classification_report": "              precision    recall  f1-score   support\n\n        Real       0.60      0.75      0.67        53\n          AI       0.84      0.71      0.77        93\n\n    accuracy                           0.73       146\n   macro avg       0.72      0.73      0.72       146\nweighted avg       0.75      0.73      0.73       146\n"
+}

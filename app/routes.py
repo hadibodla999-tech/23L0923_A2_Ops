@@ -3,7 +3,7 @@
 from flask import Blueprint, current_app, jsonify, render_template, request
 from sqlalchemy import text
 
-from app.inference import predict_local, predict_remote
+from app.inference import get_model_metadata, predict_local, predict_remote
 from app.models import PredictionLog, db
 from app.validation import ValidationError, validate_image_upload
 
@@ -23,11 +23,15 @@ def health():
         db_ok = True
     except Exception:
         db_ok = False
+    meta = get_model_metadata()
     status_code = 200 if db_ok else 503
     return jsonify({
         "status": "healthy" if db_ok else "degraded",
-        "student": "Abdul Hadi",
+        "student": "Abdul Hadi - 23L0923",
         "roll_number": "23L0923",
+        "model_version": meta.get("champion_run_name", "unknown"),
+        "backbone": meta.get("backbone", "EfficientNetB0"),
+        "optimal_threshold": round(float(meta.get("optimal_threshold", 0.5)), 4),
         "inference_mode": current_app.config["INFERENCE_MODE"],
         "database": "connected" if db_ok else "error",
     }), status_code
@@ -35,6 +39,12 @@ def health():
 
 @bp.route("/predict", methods=["POST"])
 def predict():
+    expected_key = current_app.config.get("API_KEY", "")
+    if expected_key:
+        provided_key = request.headers.get("X-API-Key", "")
+        if provided_key != expected_key:
+            return jsonify({"error": "Unauthorized: invalid or missing X-API-Key"}), 401
+
     if "file" not in request.files:
         return jsonify({"error": "No file part in request"}), 400
 

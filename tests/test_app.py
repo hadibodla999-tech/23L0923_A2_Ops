@@ -60,3 +60,29 @@ def test_predict_415_unsupported_type(client):
 def test_predict_422_corrupt_image(client):
     resp = client.post("/predict", data={"file": (io.BytesIO(b"not-an-image"), "bad.png", "image/png")})
     assert resp.status_code == 422
+
+
+def test_predict_401_api_key(tmp_path):
+    app = create_app({
+        "TESTING": True,
+        "SQLALCHEMY_DATABASE_URI": f"sqlite:///{tmp_path / 'auth.db'}",
+        "API_KEY": "secret-23L0923",
+    })
+    with app.test_client() as auth_client:
+        img_bytes = _make_png_bytes()
+        resp_missing = auth_client.post("/predict", data={"file": (io.BytesIO(img_bytes), "s.png", "image/png")})
+        assert resp_missing.status_code == 401
+
+        resp_bad = auth_client.post(
+            "/predict",
+            headers={"X-API-Key": "wrong"},
+            data={"file": (io.BytesIO(img_bytes), "s.png", "image/png")},
+        )
+        assert resp_bad.status_code == 401
+
+        resp_ok = auth_client.post(
+            "/predict",
+            headers={"X-API-Key": "secret-23L0923"},
+            data={"file": (io.BytesIO(img_bytes), "s.png", "image/png")},
+        )
+        assert resp_ok.status_code == 200

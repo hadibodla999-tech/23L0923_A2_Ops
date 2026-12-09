@@ -15,6 +15,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.config["INFERENCE_MODE"] = os.getenv("INFERENCE_MODE", "local")
     app.config["HF_API_URL"] = os.getenv("HF_API_URL", "https://hadibodla-visionguard.hf.space/predict")
     app.config["HF_API_KEY"] = os.getenv("HF_API_KEY", "")
+    app.config["API_KEY"] = os.getenv("API_KEY", "")
 
     if test_config:
         app.config.update(test_config)
