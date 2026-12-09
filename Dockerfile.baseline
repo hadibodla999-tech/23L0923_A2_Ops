@@ -1,0 +1,7 @@
+# Unoptimized baseline Dockerfile for size comparison (Task 5)
+FROM python:3.12
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements-serve.txt
+EXPOSE 5000
+CMD ["gunicorn", "-b", "0.0.0.0:5000", "app:create_app()"]

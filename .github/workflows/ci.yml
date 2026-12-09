@@ -1,0 +1,30 @@
+name: VisionGuard CI (23L0923)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements-serve.txt pytest ruff pandas scikit-learn matplotlib seaborn
+      - name: Lint with ruff
+        run: ruff check app src tests --ignore BLE001
+      - name: Run pytest
+        run: python -m pytest -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build optimized Docker image
+        run: docker build -t visionguard-23l0923:ci .
