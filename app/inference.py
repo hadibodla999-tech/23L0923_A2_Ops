@@ -40,8 +40,11 @@ def _get_local_model():
 
     model_path = Path("models/champion_model.keras")
     if model_path.exists():
-        import tensorflow as tf
-        _MODEL_CACHE = tf.keras.models.load_model(model_path)
+        try:
+            import tensorflow as tf
+            _MODEL_CACHE = tf.keras.models.load_model(model_path)
+        except Exception:
+            _MODEL_CACHE = None
     return _MODEL_CACHE
 
 
